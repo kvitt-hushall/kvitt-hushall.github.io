@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Integritetspolicy – Kvitt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <a href="index.html">Kvitt</a>
+  </header>
+
+  <h1>Integritetspolicy</h1>
+  <p class="lead">Gäller från 1 december 2026.</p>
+
+  <p>Kvitt är en privat app för ett enda hushåll. Med den håller hushållet ordning på sina räkningar, delar
+  upp kostnaderna och ser vad som är betalt. Två personer kan logga in, med BankID. Ingen annan kan skapa
+  ett konto. Den här sidan beskriver vilka uppgifter Kvitt hanterar och var de finns.</p>
+
+  <h2>Vem som ansvarar</h2>
+  <p>Hushållet som använder Kvitt ansvarar för uppgifterna. De enda som har konton är de två personerna
+  i hushållet, så frågor ställs direkt till någon av dem.</p>
+
+  <h2>Vilka uppgifter Kvitt hanterar</h2>
+  <ul>
+    <li><strong>Fakturor:</strong> leverantör, belopp, datum, bankgiro eller annat mottagarnummer,
+      OCR-nummer, originalfilen och vem som har betalat.</li>
+    <li><strong>Mejl till hushållets Gmail-konto:</strong> varje nytt mejl läses av ett skript i kontot och
+      sorteras. Bara fakturor sparas. Om alla andra mejl sparas enbart ett hashat id, datumet och att det
+      inte var en faktura.</li>
+    <li><strong>Bankuppgifter:</strong> saldo och transaktioner från de konton hushållet själv har kopplat,
+      med samtycke via BankID. Kvitt kan bara läsa. Det kan aldrig flytta pengar eller starta en betalning.</li>
+    <li><strong>Lön och fördelning:</strong> nettolön som var och en skriver in, för att räkna fram hur
+      mycket var och en sätter in. Den andra ser bara procent och insättning, om man inte själv väljer att
+      visa beloppet.</li>
+    <li><strong>Inloggning:</strong> personnumret används bara i stunden för att kontrollera att det är en
+      av de två som får logga in. Det sparas aldrig i klartext, bara som ett HMAC-värde (en kryptografisk
+      kontrollsumma) som inte går att räkna tillbaka.</li>
+    <li><strong>Notiser:</strong> en push-token per telefon och en logg över skickade notiser.</li>
+  </ul>
+
+  <h2>Var uppgifterna finns</h2>
+  <table>
+    <thead><tr><th scope="col">Tjänst</th><th scope="col">Vad den gör</th><th scope="col">Var</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>Databas, filer och serverfunktioner. Här finns allt Kvitt sparar.</td><td>EU (Stockholm)</td></tr>
+      <tr><td>Anthropic (Claude)</td><td>AI som läser fakturor och korta utdrag ur mejl för att föreslå fakturans uppgifter. Enligt Anthropics villkor används data från deras API inte för att träna modeller.</td><td>USA</td></tr>
+      <tr><td>Enable Banking</td><td>Hämtar saldo och transaktioner från banken med ert samtycke. Samtycket gäller högst 180 dagar och kan återkallas när som helst.</td><td>EU (Finland)</td></tr>
+      <tr><td>Idura</td><td>Förmedlar inloggningen med BankID.</td><td>EU</td></tr>
+      <tr><td>Google</td><td>Hushållets eget Gmail-konto och skriptet som skickar fakturorna vidare.</td><td>Google</td></tr>
+      <tr><td>Expo och Apple</td><td>Levererar push-notiser. En notis kan innehålla leverantör och belopp.</td><td>USA</td></tr>
+      <tr><td>Apple TestFlight</td><td>Installerar appen på hushållets telefoner.</td><td>USA</td></tr>
+      <tr><td>GitHub</td><td>Krypterade säkerhetskopior i ett privat arkiv. De kan bara låsas upp med en nyckel som hushållet förvarar själv.</td><td>USA</td></tr>
+    </tbody>
+  </table>
+  <p>Överföringar till USA sker enligt respektive tjänsts villkor för överföring av personuppgifter
+  från EU.</p>
+
+  <h2>Hur länge</h2>
+  <ul>
+    <li>Fakturor, betalningar, inställningar och händelseloggen sparas så länge hushållet använder Kvitt.</li>
+    <li>Säkerhetskopior: de 30 senaste.</li>
+    <li>Logg över sorterade mejl: 120 dagar.</li>
+    <li>Logg över skickade notiser: 180 dagar.</li>
+    <li>Inloggningsförsök och räknare mot missbruk: högst två dygn.</li>
+  </ul>
+
+  <h2>Skydd</h2>
+  <ul>
+    <li>Bara två personer kan logga in, med BankID. Appen låses med Face ID.</li>
+    <li>All trafik är krypterad. I databasen ser var och en bara sitt eget hushåll.</li>
+    <li>Ingen faktura blir betald av Kvitt. Betalningar signeras med BankID i bankens egen app.</li>
+  </ul>
+
+  <h2>Dina rättigheter</h2>
+  <p>Hushållet kan när som helst se och exportera sina uppgifter i appen. Allt raderas genom att
+  hushållets Supabase-projekt och säkerhetskopiorna tas bort. Är du någon annan, till exempel en
+  leverantör vars namn finns på en faktura, och har frågor om dina uppgifter? Hör av dig till adressen
+  ovan. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY).</p>
+
+  <footer>
+    <a href="villkor.html">Villkor</a> · Senast ändrad 2026-11-28
+  </footer>
+</main>
+</body>
+</html>
