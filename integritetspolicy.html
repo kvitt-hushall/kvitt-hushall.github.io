@@ -32,6 +32,9 @@
     <li><strong>Mejl till hushållets Gmail-konto:</strong> varje nytt mejl läses av ett skript i kontot och
       sorteras. Bara fakturor sparas. Om alla andra mejl sparas enbart ett hashat id, datumet och att det
       inte var en faktura.</li>
+    <li><strong>Kvitton:</strong> bilden eller PDF:en på ett kvitto som någon i hushållet har fotat eller
+      delat, butik, datum, belopp, varje rad med kategori och vem som fotade det. Långa siffersträngar, som
+      personnummer och kortnummer på till exempel apotekskvitton, sparas aldrig som text.</li>
     <li><strong>Bankuppgifter:</strong> saldo och transaktioner från de konton hushållet själv har kopplat,
       med samtycke via BankID. Kvitt kan bara läsa. Det kan aldrig flytta pengar eller starta en betalning.</li>
     <li><strong>Lön och fördelning:</strong> nettolön som var och en skriver in, för att räkna fram hur
@@ -48,7 +51,7 @@
     <thead><tr><th scope="col">Tjänst</th><th scope="col">Vad den gör</th><th scope="col">Var</th></tr></thead>
     <tbody>
       <tr><td>Supabase</td><td>Databas, filer och serverfunktioner. Här finns allt Kvitt sparar.</td><td>EU (Stockholm)</td></tr>
-      <tr><td>Anthropic (Claude)</td><td>AI som läser fakturor och korta utdrag ur mejl för att föreslå fakturans uppgifter. Enligt Anthropics villkor används data från deras API inte för att träna modeller.</td><td>USA</td></tr>
+      <tr><td>Anthropic (Claude)</td><td>AI som läser fakturor, kvitton och korta utdrag ur mejl för att föreslå uppgifterna och sortera kvittonas rader i kategorier. Enligt Anthropics villkor används data från deras API inte för att träna modeller.</td><td>USA</td></tr>
       <tr><td>Enable Banking</td><td>Hämtar saldo och transaktioner från banken med ert samtycke. Samtycket gäller högst 180 dagar och kan återkallas när som helst.</td><td>EU (Finland)</td></tr>
       <tr><td>Idura</td><td>Förmedlar inloggningen med BankID.</td><td>EU</td></tr>
       <tr><td>Google</td><td>Hushållets eget Gmail-konto och skriptet som skickar fakturorna vidare.</td><td>Google</td></tr>
@@ -62,7 +65,8 @@
 
   <h2>Hur länge</h2>
   <ul>
-    <li>Fakturor, betalningar, inställningar och händelseloggen sparas så länge hushållet använder Kvitt.</li>
+    <li>Fakturor, kvitton, betalningar, inställningar och händelseloggen sparas så länge hushållet använder
+      Kvitt. Ett kvitto som tas bort raderas med sin bild.</li>
     <li>Säkerhetskopior: de 30 senaste.</li>
     <li>Logg över sorterade mejl: 120 dagar.</li>
     <li>Logg över skickade notiser: 180 dagar.</li>
